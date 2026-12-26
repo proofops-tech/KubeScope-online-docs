@@ -28,6 +28,7 @@ KubeScope is a web application for operating Kubernetes clusters. You install it
 - Users who sign in with OpenID Connect act with their own rights: the RBAC of each cluster decides. Local users are administrators and act with the rights of the saved kubeconfig
 - Give groups viewer, editor or admin access to clusters, also by tag
 - An audit log of changes
+- API tokens for scripts, for example to add kubeconfigs from a CI job
 
 **Operate**
 - Drain nodes, compact and defragment etcd, see Velero backups
@@ -121,11 +122,37 @@ extraEnv:
 | `namespace` | `kubescope` | Must be the same as `--namespace` |
 | `extraEnv` | | More environment variables, for example `VAULT_ADDR`, `HELM_HTTPS_PROXY`, `KUBESCOPE_DEBUG`. Without `VAULT_ADDR`, KubeScope looks for `victor-vault` in the namespace `victoria`. An empty `VAULT_ADDR` turns Vault off |
 
+## API tokens
+
+Scripts can manage KubeScope with a token. An admin creates it in KubeScope on the page **Settings**, under **API tokens**.
+
+1. Enter a name, choose how long the token is valid, and press **Create token**.
+2. Press **Copy example** and paste it into a terminal. The command is complete, with the token and the address of your KubeScope. It adds the cluster that `kubectl` uses now, and needs `jq`.
+
+The token is shown only once. If you lose it, revoke it and create another. Keep it like a password: it has the rights of an admin for everything described here.
+
+| Request | What it does |
+|---|---|
+| `GET /api/kubeconfigs` | List the saved kubeconfigs with their `id` |
+| `POST /api/kubeconfigs` | Add one. JSON with `displayName`, `tag`, `description` and `kubeconfig` (the YAML as text) |
+| `PUT /api/kubeconfigs/{id}` | Replace one. Same JSON. An empty `kubeconfig` keeps the saved one |
+| `DELETE /api/kubeconfigs/{id}` | Remove one |
+| `GET /api/audit` | Read the audit log |
+
+Send the token in the header `Authorization: Bearer <token>`. Access to clusters, rules by tag, signing users out and Helm repositories work too, with the same requests as the pages of KubeScope.
+
+- A token cannot open terminals, read or change resources in clusters, change settings, or create and revoke tokens.
+- A token cannot add kubeconfigs that sign in with a command, as those of EKS and GKE usually do, or that name files. Add the first kind on the page **Clusters**, or use a kubeconfig with a token or certificate in it.
+- Adding the same name again makes a second entry. Use `PUT` to replace one.
+- A token keeps working when the admin who created it is no longer an admin. Revoke it on the same page.
+
 ## Upgrade
 
 Run the line from **Install** again. It upgrades KubeScope and keeps your settings and data. If you use another Vault, it stays as it is.
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
+
+Version 1.4.0 adds API tokens. They need the chart of the same version: if you change only the image, KubeScope cannot create tokens.
 
 What changes from version 1.2 or earlier to 1.3.0:
 

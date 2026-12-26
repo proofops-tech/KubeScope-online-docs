@@ -25,8 +25,8 @@ KubeScope is a web application for operating Kubernetes clusters. You install it
 - Upgrade with a preview of the changes, roll back, or copy a release to another cluster
 
 **Share it with a team**
-- Sign in with OpenID Connect, for example Keycloak, or with local users
-- Users who sign in with OpenID Connect act with their own rights: the RBAC of each cluster decides. Local users are administrators and act with the rights of the saved kubeconfig
+- Sign in with [Active Directory](#sign-in-with-active-directory), with OpenID Connect, for example Keycloak, or with local users
+- Users who sign in with Active Directory or OpenID Connect act with their own rights: the RBAC of each cluster decides. Local users are administrators and act with the rights of the saved kubeconfig
 - Give groups viewer, editor or admin access to clusters, also by tag
 - An audit log of changes
 - API tokens for scripts, for example to add kubeconfigs from a CI job
@@ -115,14 +115,41 @@ extraEnv:
 |---|---|---|
 | `ingress.enabled`, `ingress.host` | `false` | Publish KubeScope through an Ingress |
 | `tls.enabled`, `tls.secretName` | `false` | Serve HTTPS from the pod |
-| `auth.oidc.enabled`, `issuerURL`, `clientID`, `groupsClaim` | `false` | Sign in with OpenID Connect. You can also set this in KubeScope on the page **Settings** |
+| `auth.oidc.enabled`, `issuerURL`, `clientID`, `groupsClaim` | `false` | Sign in with OpenID Connect. You can also set this in KubeScope: ⚙ next to your name, **Single sign-on** |
+| `auth.ldap.enabled`, `servers`, `baseDN`, `bindUser`, `bindSecret`, `caSecret` | `false` | [Sign in with Active Directory](#sign-in-with-active-directory), instead of OpenID Connect |
 | `auth.oidc.caSecret` | | Secret with `ca.crt` for an identity provider with a private CA |
-| `auth.roles.admin.groups` | `[]` | OIDC groups that manage KubeScope itself |
+| `auth.roles.admin.groups` | `[]` | Groups of the identity provider that manage KubeScope itself |
 | `auth.localUsers.disabled` | `false` | Turn local users off. Set an admin group first |
 | `terminal.enabled` | `true` | Cluster terminals, which run as pods in the namespace of KubeScope |
 | `desktop.enabled` | same as `terminal.enabled` | Ports and `kubectl` of the [desktop app](#desktop-app) |
 | `namespace` | `kubescope` | Must be the same as `--namespace` |
 | `extraEnv` | | More environment variables, for example `VAULT_ADDR`, `HELM_HTTPS_PROXY`, `KUBESCOPE_DEBUG`. Without `VAULT_ADDR`, KubeScope looks for `victor-vault` in the namespace `victoria`. An empty `VAULT_ADDR` turns Vault off |
+
+## Sign in with Active Directory
+
+An admin sets it up in KubeScope: press ⚙ next to your name and choose the tab **Active Directory**. One method of single sign-on is in use at a time. When you change it, everyone who signed in with the one before has to sign in again. Local users are not affected.
+
+You need:
+
+- the names of your domain controllers, as in their certificates. The connection is always encrypted: LDAPS on port 636, or StartTLS with `ldap://…`
+- a service account: an ordinary domain user that may read users and groups
+- the CA certificate of your company, if the domain controllers have certificates from it
+
+Press **Test** with the name of a user before you save. It shows the groups that KubeScope would use. Then give these groups access under **Settings > Access to clusters**, and name the groups that manage KubeScope in `auth.roles.admin.groups`.
+
+- Users sign in as `kim`, `CORP\kim` or `kim@corp.example`. In the clusters they are `kubescope:kim`.
+- Security groups of the domain count, also groups in groups. Groups that are built into Windows, and those of other domains, do not.
+- After three wrong passwords, KubeScope refuses the account for 15 minutes without asking the directory, so that nobody can lock it there.
+- KubeScope compares the signed-in users with the directory every 5 minutes. Whoever is disabled, or has another password or other groups, has to sign in again.
+
+It was tested with a Samba Active Directory domain controller, and not yet with Windows Server.
+
+### Microsoft Entra ID (Azure AD)
+
+**This was not tested with a real Entra ID yet.** It uses the same OpenID Connect sign-in as Keycloak. On the tab **OpenID Connect**, enter your tenant ID and press **Fill in**. The page shows what to do in the Entra admin center.
+
+- KubeScope uses app roles as groups. To give a role to a group, Entra ID P1 or higher is needed. Without it, give the roles to the users.
+- The redirect URL must begin with `https`, or with `http://localhost`.
 
 ## API tokens
 
@@ -153,6 +180,11 @@ Send the token in the header `Authorization: Bearer <token>`. Access to clusters
 Run the line from **Install** again. It upgrades KubeScope and keeps your settings and data. If you use another Vault, it stays as it is.
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
+
+Version 1.7.0 adds the [sign-in with Active Directory](#sign-in-with-active-directory), and fixes two security problems of the sign-in with OpenID Connect. Upgrade if you use it:
+
+- Groups whose names begin with `system:` are not used any more. Whoever could make a group `system:masters` at the identity provider was an administrator of every cluster. If you gave access to such a group, use another name.
+- When you change the identity provider, everyone who signed in with the one before has to sign in again.
 
 Version 1.6.0 adds a **New** button to more lists, for example for persistent volumes and storage classes. The side window always shows the links to the owner, the children and the topology of a resource.
 

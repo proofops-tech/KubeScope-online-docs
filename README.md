@@ -18,6 +18,7 @@ KubeScope is a web application for operating Kubernetes clusters. You install it
 - A YAML editor that completes field names from the schema of your cluster, custom resources included
 - Terminals with `kubectl` and `helm`, and shells in containers
 - Web pages of pods and services, opened through KubeScope
+- A [desktop app](#desktop-app) for macOS: ports of pods on your computer, and `kubectl` with your rights in KubeScope
 
 **Manage Helm**
 - Find and install charts from your repositories, OCI registries or Artifact Hub
@@ -119,6 +120,7 @@ extraEnv:
 | `auth.roles.admin.groups` | `[]` | OIDC groups that manage KubeScope itself |
 | `auth.localUsers.disabled` | `false` | Turn local users off. Set an admin group first |
 | `terminal.enabled` | `true` | Cluster terminals, which run as pods in the namespace of KubeScope |
+| `desktop.enabled` | same as `terminal.enabled` | Ports and `kubectl` of the [desktop app](#desktop-app) |
 | `namespace` | `kubescope` | Must be the same as `--namespace` |
 | `extraEnv` | | More environment variables, for example `VAULT_ADDR`, `HELM_HTTPS_PROXY`, `KUBESCOPE_DEBUG`. Without `VAULT_ADDR`, KubeScope looks for `victor-vault` in the namespace `victoria`. An empty `VAULT_ADDR` turns Vault off |
 
@@ -152,6 +154,12 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.5.0 adds access for the [desktop app](#desktop-app). It is on if cluster terminals are on. To upgrade with it off:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/proofops-tech/KubeScope-online-docs/main/install.sh | bash -s -- --set desktop.enabled=false
+```
+
 Version 1.4.0 adds API tokens. They need the chart of the same version: if you change only the image, KubeScope cannot create tokens.
 
 What changes from version 1.2 or earlier to 1.3.0:
@@ -163,9 +171,38 @@ What changes from version 1.2 or earlier to 1.3.0:
 - If a kubeconfig account may not `impersonate`, changes by OIDC users are refused.
 - If `VAULT_ADDR` is set and Vault does not answer, KubeScope refuses to save kubeconfigs. Earlier versions could store them in plain text.
 
-## Desktop version
+## Desktop app
 
-The [releases](https://github.com/proofops-tech/KubeScope/releases) hold KubeScope 0.9.1 for macOS and Windows. It is the earlier desktop application and does not have the features above.
+KubeScope Desktop shows your KubeScope in a window and adds what a browser cannot do. You sign in as in the browser and have the same rights. You need no kubeconfig of the clusters on your computer.
+
+- **Ports:** connect a port of a pod or service to `localhost` on your computer.
+- **kubectl:** use `kubectl`, `helm`, k9s or Lens on your computer with your rights in KubeScope.
+- **Files:** save logs, tables and Helm values with a dialog.
+
+Ports and `kubectl` need KubeScope 1.5.0 or later on the server.
+
+### Install on macOS
+
+You need macOS 12 or later, on Apple silicon or Intel. Quit KubeScope if it is open, then paste this into a terminal. It replaces a `KubeScope.app` that is already in **Applications**:
+
+```bash
+curl -fL -o /tmp/KubeScope-macos.zip https://github.com/proofops-tech/KubeScope-online-docs/releases/download/desktop-1.0.0/KubeScope-1.0.0-macos.zip &&
+rm -rf /Applications/KubeScope.app &&
+ditto -x -k /tmp/KubeScope-macos.zip /Applications &&
+open /Applications/KubeScope.app
+```
+
+The app is not notarized by Apple. If you download the file with a browser instead, macOS blocks the app the first time. Open **System Settings > Privacy & Security** and press **Open Anyway**.
+
+The app asks for the address of your KubeScope. Enter the address that you open in the browser.
+
+### Use kubectl
+
+Turn on **Connection > Use kubectl with these clusters** in the menu bar. The app adds a context `kubescope-<name>` for each cluster to your kubeconfig, and shows the file and a command to list them. The contexts work while the app is open and you are signed in, and are removed when you sign out or quit. Your other contexts and the current context stay as they are.
+
+### Windows and Linux
+
+The new app is not available for Windows and Linux yet. The [earlier releases](https://github.com/proofops-tech/KubeScope/releases) hold KubeScope 0.9.1 for macOS and Windows, an older application that works without a server and does not have the features above.
 
 ## License
 

@@ -18,7 +18,7 @@ KubeScope is a web application for operating Kubernetes clusters. You install it
 - A YAML editor that completes field names from the schema of your cluster, custom resources included
 - Terminals with `kubectl` and `helm`, and shells in containers
 - Web pages of pods and services, opened through KubeScope
-- A [desktop app](#desktop-app) for macOS: ports of pods on your computer, and `kubectl` with your rights in KubeScope
+- A [desktop app](#desktop-app) for macOS. It also works without a server, with the kubeconfigs on your computer
 
 **Manage Helm**
 - Find and install charts from your repositories, OCI registries or Artifact Hub
@@ -154,6 +154,8 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.6.0 adds a **New** button to more lists, for example for persistent volumes and storage classes. The side window always shows the links to the owner, the children and the topology of a resource.
+
 Version 1.5.0 adds access for the [desktop app](#desktop-app). It is on if cluster terminals are on. To upgrade with it off:
 
 ```bash
@@ -173,20 +175,33 @@ What changes from version 1.2 or earlier to 1.3.0:
 
 ## Desktop app
 
-KubeScope Desktop shows your KubeScope in a window and adds what a browser cannot do. You sign in as in the browser and have the same rights. You need no kubeconfig of the clusters on your computer.
+KubeScope Desktop is KubeScope in a window of its own. You choose how to use it, and can change it at any time with **Connection > Choose server or this computer…** in the menu bar.
+
+| | This computer | Your team's KubeScope |
+|---|---|---|
+| You need | kubeconfig files on your computer | the address of a KubeScope server |
+| Clusters | those of the files in `~/.kube`, and of `KUBECONFIG` | those that your team added |
+| Rights | what each kubeconfig allows | your own rights, as in the browser |
+
+**On this computer** the app needs no server. It only reads your kubeconfig files, and connects to a cluster when you open it. Copies such as `.bak` and `.old` are left out. Terminals use the shell of your computer, with the cluster selected. `helm` comes with the app; for `kubectl` in a terminal, install it on your computer.
+
+**With a server** the app adds what a browser cannot do:
+
+- **kubectl:** use `kubectl`, `helm`, k9s or Lens on your computer with your rights in KubeScope. You need no kubeconfig of the clusters.
+
+In both cases:
 
 - **Ports:** connect a port of a pod or service to `localhost` on your computer.
-- **kubectl:** use `kubectl`, `helm`, k9s or Lens on your computer with your rights in KubeScope.
 - **Files:** save logs, tables and Helm values with a dialog.
 
-Ports and `kubectl` need KubeScope 1.5.0 or later on the server.
+With a server, ports and `kubectl` need KubeScope 1.5.0 or later on it.
 
 ### Install on macOS
 
 You need macOS 12 or later, on Apple silicon or Intel. Quit KubeScope if it is open, then paste this into a terminal. It replaces a `KubeScope.app` that is already in **Applications**:
 
 ```bash
-curl -fL -o /tmp/KubeScope-macos.zip https://github.com/proofops-tech/KubeScope-online-docs/releases/download/desktop-1.0.0/KubeScope-1.0.0-macos.zip &&
+curl -fL -o /tmp/KubeScope-macos.zip https://github.com/proofops-tech/KubeScope-online-docs/releases/download/desktop-1.1.0/KubeScope-1.1.0-macos.zip &&
 rm -rf /Applications/KubeScope.app &&
 ditto -x -k /tmp/KubeScope-macos.zip /Applications &&
 open /Applications/KubeScope.app
@@ -194,15 +209,17 @@ open /Applications/KubeScope.app
 
 The app is not notarized by Apple. If you download the file with a browser instead, macOS blocks the app the first time. Open **System Settings > Privacy & Security** and press **Open Anyway**.
 
-The app asks for the address of your KubeScope. Enter the address that you open in the browser.
+macOS asks whether KubeScope may find devices in your local network. Allow it if your clusters or your KubeScope server are there. You can change it in **System Settings > Privacy & Security > Local Network**.
 
-### Use kubectl
+At the first start, press **Use this computer**, or enter the address of your KubeScope that you open in the browser.
+
+### Use kubectl with a server
 
 Turn on **Connection > Use kubectl with these clusters** in the menu bar. The app adds a context `kubescope-<name>` for each cluster to your kubeconfig, and shows the file and a command to list them. The contexts work while the app is open and you are signed in, and are removed when you sign out or quit. Your other contexts and the current context stay as they are.
 
 ### Windows and Linux
 
-The new app is not available for Windows and Linux yet. The [earlier releases](https://github.com/proofops-tech/KubeScope/releases) hold KubeScope 0.9.1 for macOS and Windows, an older application that works without a server and does not have the features above.
+The new app is not available for Windows and Linux yet. The [earlier releases](https://github.com/proofops-tech/KubeScope/releases) hold KubeScope 0.9.1 for macOS and Windows, an older application that does not have the features above.
 
 ## License
 

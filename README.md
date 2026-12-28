@@ -181,6 +181,8 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.9.0 shows what a resource belongs to. **Relationships** in the side window, and the topology, now go up to the custom resource of an operator and to the Helm release, and say which one to change so that a change lasts. Tools that leave no owner on a resource, such as Argo CD, are not shown.
+
 Version 1.8.1 adds checkboxes to the list on the page **Clusters**, so that an administrator can remove several kubeconfigs at once.
 
 Version 1.8.0 finds kubeconfigs that do not work any more. An administrator presses **Check connections** on the page **Clusters**, sees why each one fails, and chooses which to remove. A cluster that is switched off or behind a closed VPN also shows as not reachable, and a removed kubeconfig cannot be brought back.

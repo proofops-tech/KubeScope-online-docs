@@ -181,6 +181,8 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.10.1 adds pages and a search to the other lists of the settings: the cluster configuration, API tokens and Helm repositories.
+
 Version 1.10.0:
 
 - **Superadmin:** under **Settings > Access to clusters**, a local user can give SSO users and groups the same rights as a local user. They act in the clusters as KubeScope, not under their own name.

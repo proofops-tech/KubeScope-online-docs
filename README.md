@@ -135,7 +135,7 @@ You need:
 - a service account: an ordinary domain user that may read users and groups
 - the CA certificate of your company, if the domain controllers have certificates from it
 
-Press **Test** with the name of a user before you save. It shows the groups that KubeScope would use. Then give these groups access under **Settings > Access to clusters**, and name the groups that manage KubeScope in `auth.roles.admin.groups`.
+Press **Test** with the name of a user before you save. It shows the groups that KubeScope would use. Then give these groups access under **Settings > Access to clusters**, and name the groups that manage KubeScope in `auth.roles.admin.groups`. On the same page, a local user can make a group or user **superadmin**: the same rights as a local user, in KubeScope and in every cluster.
 
 - Users sign in as `kim`, `CORP\kim` or `kim@corp.example`. In the clusters they are `kubescope:kim`.
 - Security groups of the domain count, also groups in groups. Groups that are built into Windows, and those of other domains, do not.
@@ -181,7 +181,13 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
-Version 1.9.0 shows what a resource belongs to. **Relationships** in the side window, and the topology, now go up to the custom resource of an operator and to the Helm release, and say which one to change so that a change lasts. Tools that leave no owner on a resource, such as Argo CD, are not shown.
+Version 1.10.0:
+
+- **Superadmin:** under **Settings > Access to clusters**, a local user can give SSO users and groups the same rights as a local user. They act in the clusters as KubeScope, not under their own name.
+- **Argo CD and Flux:** the relationships of a resource show the application that deployed it, and the Git repository and path to change.
+- The lists under **Access to clusters** have pages, a search and filters.
+
+Version 1.9.0 shows what a resource belongs to. **Relationships** in the side window, and the topology, now go up to the custom resource of an operator and to the Helm release, and say which one to change so that a change lasts.
 
 Version 1.8.1 adds checkboxes to the list on the page **Clusters**, so that an administrator can remove several kubeconfigs at once.
 

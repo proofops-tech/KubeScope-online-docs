@@ -30,6 +30,7 @@ KubeScope is a web application for operating Kubernetes clusters. You install it
 - Give groups viewer, editor or admin access to clusters, also by tag
 - An audit log of changes
 - API tokens for scripts, for example to add kubeconfigs from a CI job
+- An [MCP server](#mcp-server), with which AI clients such as Claude Code look into your clusters, read-only
 
 **Operate**
 - Drain nodes, compact and defragment etcd, see Velero backups
@@ -177,11 +178,26 @@ Send the token in the header `Authorization: Bearer <token>`. Access to clusters
 - Adding the same name again makes a second entry. Use `PUT` to replace one.
 - A token keeps working when the admin who created it is no longer an admin. Revoke it on the same page.
 
+## MCP server
+
+AI clients such as Claude Code can read events, resources and pod logs of your clusters through KubeScope. They cannot change anything.
+
+1. On the page **Settings**, under **Access to clusters**, give a group **viewer** access to the clusters, for example `ai-readers`. The group does not have to exist anywhere else.
+2. Under **API tokens**, choose **MCP token**, enter a name and the group, and press **Create token**.
+3. Press **Copy example** and run the command. It adds KubeScope to Claude Code. For other clients, use the address of your KubeScope with `/mcp` at the end and the header `Authorization: Bearer <token>`.
+
+- The token sees what its groups may see: the RBAC of each cluster decides.
+- The content of Secrets and ConfigMaps is never sent, only the names of their keys.
+- What the client reads goes to its AI model. Logs, events and environment variables written into a pod can hold sensitive data.
+- Clients that can only connect with OAuth do not work.
+
 ## Upgrade
 
 Run the line from **Install** again. It upgrades KubeScope and keeps your settings and data. If you use another Vault, it stays as it is.
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
+
+Version 1.12.0 adds the [MCP server](#mcp-server): AI clients such as Claude Code read events, resources and pod logs of your clusters through KubeScope, with the rights that you give to a group.
 
 Version 1.11.0:
 

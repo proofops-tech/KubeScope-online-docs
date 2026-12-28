@@ -181,6 +181,8 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.8.0 finds kubeconfigs that do not work any more. An administrator presses **Check connections** on the page **Clusters**, sees why each one fails, and chooses which to remove. A cluster that is switched off or behind a closed VPN also shows as not reachable, and a removed kubeconfig cannot be brought back.
+
 Version 1.7.1 shows the capacity of volumes in a uniform unit: `1.8 Ti` instead of `1953125000Ki`.
 
 Version 1.7.0 adds the [sign-in with Active Directory](#sign-in-with-active-directory), and fixes two security problems of the sign-in with OpenID Connect. Upgrade if you use it:

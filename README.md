@@ -158,6 +158,8 @@ Scripts can manage KubeScope with a token. An admin creates it in KubeScope on t
 1. Enter a name, choose how long the token is valid, and press **Create token**.
 2. Press **Copy example** and paste it into a terminal. The command is complete, with the token and the address of your KubeScope. It adds the cluster that `kubectl` uses now, and needs `jq`.
 
+To try the requests in the browser, press **Try the API** next to **Create token**. The page sends them with your token, shows the answers, and gives you the same request for `curl` and JavaScript.
+
 The token is shown only once. If you lose it, revoke it and create another. Keep it like a password: it has the rights of an admin for everything described here.
 
 | Request | What it does |
@@ -180,6 +182,12 @@ Send the token in the header `Authorization: Bearer <token>`. Access to clusters
 Run the line from **Install** again. It upgrades KubeScope and keeps your settings and data. If you use another Vault, it stays as it is.
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
+
+Version 1.11.0:
+
+- **Try the API:** a page that sends requests with an [API token](#api-tokens) and shows the answers.
+- Clusters whose context has a slash in its name, as those of EKS, can be opened.
+- An ID with an encoded slash in it, such as `..%2Fkubeconfigs%2F1`, is refused. Before, a request to remove a rule could remove a kubeconfig that way.
 
 Version 1.10.1 adds pages and a search to the other lists of the settings: the cluster configuration, API tokens and Helm repositories.
 

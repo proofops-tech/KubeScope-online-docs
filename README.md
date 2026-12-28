@@ -187,6 +187,7 @@ AI clients such as Claude Code can read events, resources and pod logs of your c
 3. Press **Copy example** and run the command. It adds KubeScope to Claude Code. For other clients, use the address of your KubeScope with `/mcp` at the end and the header `Authorization: Bearer <token>`.
 
 - The token sees what its groups may see: the RBAC of each cluster decides.
+- With a group of superadmins, the token reads every cluster without further access. Only a superadmin or a local user can create it, and it is valid for 7 days at most.
 - The content of Secrets and ConfigMaps is never sent, only the names of their keys.
 - What the client reads goes to its AI model. Logs, events and environment variables written into a pod can hold sensitive data.
 - Clients that can only connect with OAuth do not work.
@@ -196,6 +197,12 @@ AI clients such as Claude Code can read events, resources and pod logs of your c
 Run the line from **Install** again. It upgrades KubeScope and keeps your settings and data. If you use another Vault, it stays as it is.
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
+
+Version 1.13.0:
+
+- An MCP token for a group of superadmins reads every cluster, without access given in each. Only a superadmin or a local user can create one, and it is valid for 7 days at most. Tokens from before do not change: create a new one.
+- **viewer** and **editor** access include volume snapshots. In clusters where you gave access before, give it once more to update the roles. Rules by tag do it by themselves.
+- The first password of `devops` is not written to the log of KubeScope any more. If you collect the logs of your clusters, change the password: the log of the first start has it.
 
 Version 1.12.0 adds the [MCP server](#mcp-server): AI clients such as Claude Code read events, resources and pod logs of your clusters through KubeScope, with the rights that you give to a group.
 

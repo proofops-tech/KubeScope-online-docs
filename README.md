@@ -198,10 +198,15 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.14.0:
+
+- The roles behind **viewer** and **editor** access follow the version of KubeScope by themselves. After this upgrade, viewers in all clusters can read volume snapshots. Clusters whose kubeconfig signs in with a command, such as those of EKS, follow when somebody opens them.
+- The page **Access to clusters** says when a lower access does not lower anything, because a rule or something outside of KubeScope gives a higher one.
+
 Version 1.13.0:
 
 - An MCP token for a group of superadmins reads every cluster, without access given in each. Only a superadmin or a local user can create one, and it is valid for 7 days at most. Tokens from before do not change: create a new one.
-- **viewer** and **editor** access include volume snapshots. In clusters where you gave access before, give it once more to update the roles. Rules by tag do it by themselves.
+- **viewer** and **editor** access include volume snapshots. In clusters where you gave access before, version 1.13.0 needs you to give it once more to update the roles. Version 1.14.0 does this by itself.
 - The first password of `devops` is not written to the log of KubeScope any more. If you collect the logs of your clusters, change the password: the log of the first start has it.
 
 Version 1.12.0 adds the [MCP server](#mcp-server): AI clients such as Claude Code read events, resources and pod logs of your clusters through KubeScope, with the rights that you give to a group.

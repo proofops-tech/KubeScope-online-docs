@@ -200,6 +200,8 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.15.1 fixes **Do the same for the other registered clusters**: some clusters did not follow the choice, and nothing could be saved. The page now says which cluster still needs a choice, and why.
+
 Version 1.15.0:
 
 - A kubeconfig with several clusters, pasted or uploaded on the page **Clusters**, becomes one kubeconfig for each cluster. Each has only the credentials of its own cluster. Kubeconfigs that are saved already stay as they are, and so does a file that you replace with **Edit**.

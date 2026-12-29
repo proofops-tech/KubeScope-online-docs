@@ -200,6 +200,16 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.17.0 shows the state of a cluster at a glance:
+
+- **Overview** begins with the state of the cluster and what is wrong, the worst first. Click a problem to open the resource. Pods are put together under their workload with the cause, and what passes by itself, such as a rollout, is not listed. When the API server does not answer, that is shown too.
+- **Alerts** has the same list. Restarts count only while they go on, and what failed once is soon listed as past. Advice for etcd does not make a cluster critical any more.
+- **Coming up:** certificates in use that expire within 21 days, disks and volumes that are nearly full, and nodes with little room for new pods.
+- **Nodes:** how full the CPU, memory and disks of each node are, and disk pressure. All partitions of a node are found, also without Prometheus.
+- Warning events that no problem is about are put together by their cause.
+- **Clusters** shows the state of each connected cluster, and lists the connected ones first. KubeScope connects to no cluster for this. For the others it shows what you saw last.
+- You see only problems of what you may list, and KubeScope says when that is not everything.
+
 Version 1.16.2 shows in the topology on which node each pod runs. Click a pod to open its node. Nodes can be opened from **Relationships** too, which did nothing before.
 
 Version 1.16.1 puts the network column of the topology next to the containers. The line of a Service that ends at the pod is dashed.

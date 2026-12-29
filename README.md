@@ -200,6 +200,8 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.16.1 puts the network column of the topology next to the containers. The line of a Service that ends at the pod is dashed.
+
 Version 1.16.0 shows containers in the topology:
 
 - Each pod has its containers next to it, also init containers and sidecars, with their state. Lines show which container uses which ConfigMap, Secret and volume claim. Click one to see how: as which environment variable, from which key, or mounted at which path.

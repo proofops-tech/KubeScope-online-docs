@@ -200,6 +200,8 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.16.2 shows in the topology on which node each pod runs. Click a pod to open its node. Nodes can be opened from **Relationships** too, which did nothing before.
+
 Version 1.16.1 puts the network column of the topology next to the containers. The line of a Service that ends at the pod is dashed.
 
 Version 1.16.0 shows containers in the topology:

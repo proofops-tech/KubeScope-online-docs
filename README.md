@@ -10,7 +10,7 @@ KubeScope is a web application for operating Kubernetes clusters. You install it
 - An overview of each cluster: failing workloads, alerts, events, CPU and memory
 - The cause at the top of the details: crash reason, exit code, number of restarts
 - Logs, events and usage of pods, and disk usage of nodes and volumes
-- Topology: which workloads, services, volumes, ConfigMaps and Secrets belong together
+- Topology: which workloads, services, volumes, ConfigMaps and Secrets belong together, and which container of a pod uses which of them
 
 **Work with resources**
 - Search by label, column or expression: `app=web`, `status:failed`, `restarts:>5`, `-kube`
@@ -199,6 +199,14 @@ AI clients such as Claude Code can read events, resources and pod logs of your c
 Run the line from **Install** again. It upgrades KubeScope and keeps your settings and data. If you use another Vault, it stays as it is.
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
+
+Version 1.16.0 shows containers in the topology:
+
+- Each pod has its containers next to it, also init containers and sidecars, with their state. Lines show which container uses which ConfigMap, Secret and volume claim. Click one to see how: as which environment variable, from which key, or mounted at which path.
+- The topology of a Deployment, StatefulSet, DaemonSet or Job shows the ConfigMaps, Secrets and claims too. That of a ConfigMap or Secret also shows pods of Jobs and pods without a workload.
+- A Service leads to the container that declares its target port. When no container declares it, the line ends at the pod.
+- A Service is found by the labels of the pods now. Before, the topology of a Deployment left out Services that select only some of them, and that of a DaemonSet or ReplicaSet had none.
+- With more than 20 pods the containers start hidden. Turn on **Containers** at the top.
 
 Version 1.15.1 fixes **Do the same for the other registered clusters**: some clusters did not follow the choice, and nothing could be saved. The page now says which cluster still needs a choice, and why.
 

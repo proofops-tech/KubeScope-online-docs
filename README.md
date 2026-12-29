@@ -168,6 +168,7 @@ The token is shown only once. If you lose it, revoke it and create another. Keep
 | `GET /api/kubeconfigs` | List the saved kubeconfigs with their `id` |
 | `POST /api/kubeconfigs` | Add one. JSON with `displayName`, `tag`, `description` and `kubeconfig` (the YAML as text) |
 | `PUT /api/kubeconfigs/{id}` | Replace one. Same JSON. An empty `kubeconfig` keeps the saved one |
+| `POST /api/kubeconfigs/preview` | Check one without saving it. For a file with several clusters, `parts` has their names |
 | `DELETE /api/kubeconfigs/{id}` | Remove one |
 | `GET /api/audit` | Read the audit log |
 
@@ -175,6 +176,7 @@ Send the token in the header `Authorization: Bearer <token>`. Access to clusters
 
 - A token cannot open terminals, read or change resources in clusters, change settings, or create and revoke tokens.
 - A token cannot add kubeconfigs that sign in with a command, as those of EKS and GKE usually do, or that name files. Add the first kind on the page **Clusters**, or use a kubeconfig with a token or certificate in it.
+- A file with several clusters is saved as one kubeconfig. To save only one cluster of it, add `cluster` with its name in the file to the JSON.
 - Adding the same name again makes a second entry. Use `PUT` to replace one.
 - A token keeps working when the admin who created it is no longer an admin. Revoke it on the same page.
 
@@ -197,6 +199,11 @@ AI clients such as Claude Code can read events, resources and pod logs of your c
 Run the line from **Install** again. It upgrades KubeScope and keeps your settings and data. If you use another Vault, it stays as it is.
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
+
+Version 1.15.0:
+
+- A kubeconfig with several clusters, pasted or uploaded on the page **Clusters**, becomes one kubeconfig for each cluster. Each has only the credentials of its own cluster. Kubeconfigs that are saved already stay as they are, and so does a file that you replace with **Edit**.
+- When a cluster with the same server address is registered already, KubeScope warns and asks whether to overwrite it or to keep both. You choose whether it keeps its name, tags and description, and can use one choice for all of them.
 
 Version 1.14.0:
 

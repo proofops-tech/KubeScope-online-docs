@@ -200,6 +200,15 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.17.1:
+
+- Amounts are readable everywhere: the memory of a node is `123 Gi` and not `129475632Ki`. The original is in the tooltip of the tables.
+- The side window of a ResourceQuota lists all its resources with their use in percent, and that of a LimitRange shows its numbers.
+- The disks of a node show where they are mounted when the node has a node-exporter, also without Prometheus.
+- When nothing says where the disks are mounted, though the cluster has a node-exporter or Prometheus, the side window of the node says why.
+- Prometheus is found in every namespace and by an answer to a query. Before, with the Helm chart of Prometheus, KubeScope could take its Pushgateway for it, and showed no history and no mounts.
+- A disk of a node that is 95% full is a problem, and not only coming up. Disk pressure covers only the disks of the kubelet, not a partition of etcd, for example.
+
 Version 1.17.0 shows the state of a cluster at a glance:
 
 - **Overview** begins with the state of the cluster and what is wrong, the worst first. Click a problem to open the resource. Pods are put together under their workload with the cause, and what passes by itself, such as a rollout, is not listed. When the API server does not answer, that is shown too.

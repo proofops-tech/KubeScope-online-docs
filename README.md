@@ -200,6 +200,8 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.18.1 does not keep trying to apply rules by tag in clusters that cannot be reached, for example behind a firewall. One failed connection stops it, and before it tried every minute. **Settings > Access to clusters** lists these clusters with the reason. Press **Retry** when the cluster can be reached. Until then, changes of the rules do not reach it, also when they take access away. A restart of KubeScope or another kubeconfig file tries once.
+
 Version 1.18.0 has all settings in one place:
 
 - **Settings**, at the bottom of the sidebar, has a page each for the clusters, their options, access, single sign-on, API tokens, Helm repositories and the audit log. Before, clusters, settings and single sign-on had a button each. Old links still work.

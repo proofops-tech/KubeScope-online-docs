@@ -200,6 +200,13 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.19.0 installs and upgrades charts from a file, for servers that cannot reach the chart repository, for example behind a proxy with a company certificate:
+
+- Choose **Upload file** when you install a chart or press **Upgrade chart…**, and take the `.tgz` from your computer. It must contain its sub-charts, as the files of `helm pull` do. At most 10 MB.
+- KubeScope does not store the file. The audit log has its name, version and SHA-256.
+- ingress-nginx refuses requests over 1 MB unless you set the annotation `nginx.ingress.kubernetes.io/proxy-body-size`, for example to `20m`.
+- After you sign in, a cluster opens at once. Before, its page could stay at **Reading** for up to 3 minutes.
+
 Version 1.18.2 lists all clusters with a problem in one place on the page **Access to clusters**, each with **Retry**. Before, the button could be missing until you loaded the page again. When you open the page or press **Refresh**, KubeScope does not ask clusters any more that it found unreachable.
 
 Version 1.18.1 does not keep trying to apply rules by tag in clusters that cannot be reached, for example behind a firewall. One failed connection stops it, and before it tried every minute. **Settings > Access to clusters** lists these clusters with the reason. Press **Retry** when the cluster can be reached. Until then, changes of the rules do not reach it, also when they take access away. A restart of KubeScope or another kubeconfig file tries once.

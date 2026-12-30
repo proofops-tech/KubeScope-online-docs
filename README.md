@@ -61,7 +61,7 @@ curl -fsSL https://raw.githubusercontent.com/proofops-tech/KubeScope-online-docs
 
 The script shows the context and the address of the cluster, and asks before it changes anything. Then it installs HashiCorp Vault in the namespace `victoria`, sets it up, and installs KubeScope in the namespace `kubescope`. At the end it prints the commands to open KubeScope and to show the password.
 
-After you sign in, choose **Connect Cluster** and add a kubeconfig. Its account needs `cluster-admin`, or the rights that you want to use, plus `impersonate` on users and groups and `create` on `subjectaccessreviews`.
+After you sign in, open **Settings > Clusters** and add a kubeconfig. Its account needs `cluster-admin`, or the rights that you want to use, plus `impersonate` on users and groups and `create` on `subjectaccessreviews`.
 
 The keys of Vault are saved in the Secret `vault-unseal-keys` in the namespace `victoria`, so that Vault can be unsealed after a restart. Whoever can read this Secret can open Vault. **Save a copy of the keys in a safe place. Without them the kubeconfigs in Vault are lost.**
 
@@ -116,7 +116,7 @@ extraEnv:
 |---|---|---|
 | `ingress.enabled`, `ingress.host` | `false` | Publish KubeScope through an Ingress |
 | `tls.enabled`, `tls.secretName` | `false` | Serve HTTPS from the pod |
-| `auth.oidc.enabled`, `issuerURL`, `clientID`, `groupsClaim` | `false` | Sign in with OpenID Connect. You can also set this in KubeScope: ⚙ next to your name, **Single sign-on** |
+| `auth.oidc.enabled`, `issuerURL`, `clientID`, `groupsClaim` | `false` | Sign in with OpenID Connect. You can also set this in KubeScope under **Settings > Single sign-on** |
 | `auth.ldap.enabled`, `servers`, `baseDN`, `bindUser`, `bindSecret`, `caSecret` | `false` | [Sign in with Active Directory](#sign-in-with-active-directory), instead of OpenID Connect |
 | `auth.oidc.caSecret` | | Secret with `ca.crt` for an identity provider with a private CA |
 | `auth.roles.admin.groups` | `[]` | Groups of the identity provider that manage KubeScope itself |
@@ -128,7 +128,7 @@ extraEnv:
 
 ## Sign in with Active Directory
 
-An admin sets it up in KubeScope: press ⚙ next to your name and choose the tab **Active Directory**. One method of single sign-on is in use at a time. When you change it, everyone who signed in with the one before has to sign in again. Local users are not affected.
+An admin sets it up in KubeScope: open **Settings > Single sign-on** and choose the tab **Active Directory**. One method of single sign-on is in use at a time. When you change it, everyone who signed in with the one before has to sign in again. Local users are not affected.
 
 You need:
 
@@ -199,6 +199,14 @@ AI clients such as Claude Code can read events, resources and pod logs of your c
 Run the line from **Install** again. It upgrades KubeScope and keeps your settings and data. If you use another Vault, it stays as it is.
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
+
+Version 1.18.0 has all settings in one place:
+
+- **Settings**, at the bottom of the sidebar, has a page each for the clusters, their options, access, single sign-on, API tokens, Helm repositories and the audit log. Before, clusters, settings and single sign-on had a button each. Old links still work.
+- Users who do not manage KubeScope see only the page **Clusters** there.
+- **Connect Cluster** opens the tab of a cluster that is open already, and does not connect it once more.
+- When you go to another page while a cluster connects, KubeScope does not take you back.
+- The theme, your name and **Sign out** are at the bottom of the sidebar.
 
 Version 1.17.1:
 

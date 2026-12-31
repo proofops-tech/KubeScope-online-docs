@@ -200,6 +200,8 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.20.2 opens the shell of the node itself with **Node Shell**, with the files, processes and programs of the node, such as `systemctl`, `journalctl` and `crictl`. Before, it was the shell of a container that only shared the processes and the network of the node. On nodes without a shell, such as those of Talos, KubeScope says so and opens that container as before, with the files of the node in `/host`. An image of your own for node shells needs `sh` and `nsenter`.
+
 Version 1.20.1 splits the card of the volumes in **Overview** into **Volumes** and **NFS (shared)**, each with its number of claims, size and use. Other network shares, such as CephFS and SMB, count as NFS there. **Disk used** is the use of a whole disk that many volumes share, and replaces the bar **Shared**.
 
 Version 1.20.0 shows in **Overview** how full the disks and volumes of the whole cluster are, next to CPU and memory:

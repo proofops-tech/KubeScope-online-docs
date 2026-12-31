@@ -15,6 +15,7 @@ KubeScope is a web application for operating Kubernetes clusters. You install it
 **Work with resources**
 - Search by label, column or expression: `app=web`, `status:failed`, `restarts:>5`, `-kube`
 - Restart or delete several resources at once
+- Remove unused container images from nodes
 - A YAML editor that completes field names from the schema of your cluster, custom resources included
 - Terminals with `kubectl` and `helm`, and shells in containers
 - Web pages of pods and services, opened through KubeScope
@@ -199,6 +200,14 @@ AI clients such as Claude Code can read events, resources and pod logs of your c
 Run the line from **Install** again. It upgrades KubeScope and keeps your settings and data. If you use another Vault, it stays as it is.
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
+
+Version 1.21.0 removes images that no container uses from your nodes, before their disks are full:
+
+- On the page **Nodes**, select one or more nodes and press **Clean up images…**. KubeScope lists the unused images with their sizes. Clear the selection of those that you want to keep, and press **Remove**.
+- What a container started to use meanwhile is skipped. At the end you see the use of each disk before and after.
+- Images of cron jobs and of older versions are in the list too. Keep those that your registry does not have any more.
+- It needs the same rights as a **Node Shell**. A pod runs `crictl` of the node and is removed at once, so nothing stays on the nodes. Nodes without a shell or `crictl`, such as those of Talos, are not supported.
+- To do this automatically, set `imageGCHighThresholdPercent` or `imageMaximumGCAge` of the kubelet.
 
 Version 1.20.3 opens a **Node Shell** only for users who may change the nodes of the cluster, such as those with **admin** access, and local users. Before, the button was hidden from others, but an editor could open one through the API. What editors can do with pods of their own is still decided by the RBAC and Pod Security of the cluster.
 

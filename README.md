@@ -7,7 +7,7 @@ KubeScope is a web application for operating Kubernetes clusters. You install it
 ## Features
 
 **See what is wrong**
-- An overview of each cluster: failing workloads, alerts, events, CPU and memory
+- An overview of each cluster: failing workloads, alerts, events, CPU, memory, disks and volumes
 - The cause at the top of the details: crash reason, exit code, number of restarts
 - Logs, events and usage of pods, and disk usage of nodes and volumes
 - Topology: which workloads, services, volumes, ConfigMaps and Secrets belong together, and which container of a pod uses which of them
@@ -199,6 +199,12 @@ AI clients such as Claude Code can read events, resources and pod logs of your c
 Run the line from **Install** again. It upgrades KubeScope and keeps your settings and data. If you use another Vault, it stays as it is.
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
+
+Version 1.20.0 shows in **Overview** how full the disks and volumes of the whole cluster are, next to CPU and memory:
+
+- **Disks of the nodes** is the sum of the disks of all nodes. Network shares that are mounted on nodes are left out when a node-exporter or Prometheus says where the disks are mounted, since each node would count them again. When some nodes do not answer, the card says of how many the sum is.
+- **Volumes (PVC)** has the number, size and use of the claims. For claims on a disk that many volumes share, such as NFS, only the use of the whole disk is known. It has a bar of its own, **Shared**.
+- The five cards are in one line, also in a window of 1024 px.
 
 Version 1.19.0 installs and upgrades charts from a file, for servers that cannot reach the chart repository, for example behind a proxy with a company certificate:
 

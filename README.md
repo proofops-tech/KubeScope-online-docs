@@ -200,6 +200,8 @@ Run the line from **Install** again. It upgrades KubeScope and keeps your settin
 
 Kubeconfigs that were saved in plain text stay so. KubeScope marks them on the page **Clusters**. Open each with **Edit** and save it to move it to Vault.
 
+Version 1.20.1 splits the card of the volumes in **Overview** into **Volumes** and **NFS (shared)**, each with its number of claims, size and use. Other network shares, such as CephFS and SMB, count as NFS there. **Disk used** is the use of a whole disk that many volumes share, and replaces the bar **Shared**.
+
 Version 1.20.0 shows in **Overview** how full the disks and volumes of the whole cluster are, next to CPU and memory:
 
 - **Disks of the nodes** is the sum of the disks of all nodes. Network shares that are mounted on nodes are left out when a node-exporter or Prometheus says where the disks are mounted, since each node would count them again. When some nodes do not answer, the card says of how many the sum is.
